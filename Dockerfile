@@ -11,7 +11,7 @@ FROM ghcr.io/anaticulae/baw:v1.91.1
 
 WORKDIR /var/install
 
-COPY pyproject.toml .
+COPY pyproject.toml LICENSE README .
 
 RUN pip install .[dev]
 RUN pip install .
@@ -20,6 +20,6 @@ COPY . /var/install
 
 RUN pip install .
 
-WORKDIR /var/workdir
+WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]
