@@ -20,7 +20,7 @@ os.makedirs(NLTK_DATA, exist_ok=True)
 # TODO: REPLACE WITH KNLP
 ltk_data.add_nltk_path(NLTK_DATA)
 
-load_data = lambda x: ltk_data.load_dict(utilo.join(GERMANIA, f'{x}.dict'))
+load_data = lambda x: ltk_data.LazyNames(utilo.join(GERMANIA, f'{x}.dict'))
 
 NAMES = load_data('names')
 PRESS = load_data('press')

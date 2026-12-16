@@ -212,15 +212,15 @@ def datums():
     # yapf:disable
     stopwords = set(analp.STOPWORDS) - utilo.splititems('der de da')
     names = (
-        germania_data.NAMES |
-        ltk_data.NAME_MALE |
-        ltk_data.NAME_FEMALE |
-        ltk_data.NAME_FAMILY
+        germania_data.NAMES.data |
+        ltk_data.NAME_MALE.data |
+        ltk_data.NAME_FEMALE.data |
+        ltk_data.NAME_FAMILY.data
     )
     noperson = (
-        germania_data.NOPERSON |
-        germania_data.PRESS |
-        germania_data.INSTITUTION |
+        germania_data.NOPERSON.data |
+        germania_data.PRESS.data |
+        germania_data.INSTITUTION.data |
         stopwords
     )
     return names, noperson
