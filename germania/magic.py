@@ -149,6 +149,8 @@ def isperson(item: str, length_min: int = 3) -> bool:  # pylint:disable=R0911
     True
     >>> isperson('C.-H. Lee')
     True
+    >>> isperson('für')
+    False
     """
     item = item.strip().upper()
     if len(item) < length_min:
