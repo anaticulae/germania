@@ -61,6 +61,7 @@ import iamraw
 import utilo
 
 import germania
+import germania.magic
 
 
 @utilo.cacheme
