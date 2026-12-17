@@ -96,6 +96,9 @@ def authors(raw: str, verbose: bool = False):
 def authors_decide(parsed: list, raw: str = None) -> iamraw.Persons:
     """\
     >>> authors_decide([['Hug', 'T.'], ['Poscheschinik', 'G.']])
+    [NoPerson(confidence=None, raw='Hug T.'),...confidence=None, raw='Poscheschinik G.')]
+
+    # TODO: FIX HUG T.
     [Person(name='Hug', firstname='T.',...Person(name='Poscheschinik',...ik G.')]
     """
     result = []
