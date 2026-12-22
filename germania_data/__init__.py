@@ -16,7 +16,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 GERMANIA = utilo.join(ROOT, 'germania_data')
 NLTK_DATA = os.path.join(GERMANIA, 'nltk_data')
 # ensure that path exists, this is required to run data generator later
-os.makedirs(NLTK_DATA, exist_ok=True)
+# os.makedirs(NLTK_DATA, exist_ok=True)
 # TODO: REPLACE WITH KNLP
 ltk_data.add_nltk_path(NLTK_DATA)
 
