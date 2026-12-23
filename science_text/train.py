@@ -14,6 +14,7 @@ import sys
 
 import hugedata
 import konradus
+import ltk_data
 import nltk.tokenize.punkt
 import utilo
 
