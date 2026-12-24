@@ -149,6 +149,8 @@ def isperson(item: str, length_min: int = 3) -> bool:  # pylint:disable=R0911
     True
     >>> isperson('C.-H. Lee')
     True
+    >>> isperson('für')
+    False
     """
     item = item.strip().upper()
     if len(item) < length_min:
@@ -212,15 +214,15 @@ def datums():
     # yapf:disable
     stopwords = set(analp.STOPWORDS) - utilo.splititems('der de da')
     names = (
-        germania_data.NAMES |
-        ltk_data.NAME_MALE |
-        ltk_data.NAME_FEMALE |
-        ltk_data.NAME_FAMILY
+        germania_data.NAMES.data |
+        ltk_data.NAME_MALE.data |
+        ltk_data.NAME_FEMALE.data |
+        ltk_data.NAME_FAMILY.data
     )
     noperson = (
-        germania_data.NOPERSON |
-        germania_data.PRESS |
-        germania_data.INSTITUTION |
+        germania_data.NOPERSON.data |
+        germania_data.PRESS.data |
+        germania_data.INSTITUTION.data |
         stopwords
     )
     return names, noperson

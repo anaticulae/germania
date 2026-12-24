@@ -17,9 +17,7 @@ sentences into words.
 import importlib.metadata
 import os
 
-import analp
-import ltk_data
-
+import germania.__env__
 import germania.sentence
 from germania.abbrev import find_abbrev
 from germania.error.finding import TextError

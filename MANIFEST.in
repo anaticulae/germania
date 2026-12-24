@@ -8,4 +8,5 @@
 #==============================================================================
 
 include germania_data/*.dict
+include germania_data/nltk_data/README
 graft germania_data/nltk_data
