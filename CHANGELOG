@@ -1,6 +1,78 @@
 # CHANGELOG
 
 
+## v1.34.0 (2026-12-24)
+
+### Bug Fixes
+
+- **env**: Setup env vars
+  ([`aa2625b`](https://github.com/anaticulae/germania/commit/aa2625b62cf1ea9ad8c7c5ec1956d1af45061636))
+
+- **german**: Do not create folder
+  ([`ef0d2c9`](https://github.com/anaticulae/germania/commit/ef0d2c9060e250df6f9becc9495fd419e4a381b2))
+
+- **nltk**: Ensure that tokenizer is loaded
+  ([`86ed6ec`](https://github.com/anaticulae/germania/commit/86ed6ec79546004d25a7e22f1671471cb3ea2912))
+
+### Chores
+
+- **data**: Ensure that path is created
+  ([`daaf4e1`](https://github.com/anaticulae/germania/commit/daaf4e1f6c983f5eb86a84637eed692883f753d8))
+
+- **docker**: Add docker ignore
+  ([`6040979`](https://github.com/anaticulae/germania/commit/6040979f5fad9b3ad24c26027a34708f16fec42e))
+
+- **docker**: Adjust file
+  ([`1039d7e`](https://github.com/anaticulae/germania/commit/1039d7e244798734ebed2f51671ff7975a4d2555))
+
+- **docker**: Upgrade docker base images
+  ([`68c1c8a`](https://github.com/anaticulae/germania/commit/68c1c8a2571c5a58915b8650fe5fabffb080f20a))
+
+- **docker**: Upgrade docker base images
+  ([`00bb2f9`](https://github.com/anaticulae/germania/commit/00bb2f97776b918a496c24b09ac9258765fd80ff))
+
+- **github**: Upgrade actions
+  ([`19bdba9`](https://github.com/anaticulae/germania/commit/19bdba9e3fa4cce17994dda01480008f8d6f2012))
+
+- **make**: Adjust workspace
+  ([`d59846d`](https://github.com/anaticulae/germania/commit/d59846de7bb88dc9baa6556a3806bfccc54d6c19))
+
+- **pyproject**: Release on every commit
+  ([`667e526`](https://github.com/anaticulae/germania/commit/667e52608eac2a51af65e06802540b334561a735))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`dfad8b0`](https://github.com/anaticulae/germania/commit/dfad8b00e25c86fbe1fd7b4c26fe5dbc9fc85bb3))
+
+### Code Style
+
+- **imports**: Add missing import
+  ([`b5a364f`](https://github.com/anaticulae/germania/commit/b5a364fb79946e74309bd5526539b99e251b2c0d))
+
+### Features
+
+- **dict**: Use lazy names
+  ([`52e8e82`](https://github.com/anaticulae/germania/commit/52e8e82f56054793b44afb5b68bd5e8cfe05e0f7))
+
+### Refactoring
+
+- **data**: Use lazy loading
+  ([`6bd6fbb`](https://github.com/anaticulae/germania/commit/6bd6fbb298d81bbaea42642f325ff06af53cf7f4))
+
+### Testing
+
+- **author**: Make test run
+  ([`37112af`](https://github.com/anaticulae/germania/commit/37112af70a5efbab4e4604f5900a5d493fc4def0))
+
+- **magic**: Skip test
+  ([`4189fd7`](https://github.com/anaticulae/germania/commit/4189fd78b2ee8887bb0668703631d30ac9d076ec))
+
+- **magic**: Verify
+  ([`a7281b0`](https://github.com/anaticulae/germania/commit/a7281b054e71b8c625964cbfbd19d7ee5f01a09f))
+
+- **resources**: Do not download, use knlp
+  ([`3fd2747`](https://github.com/anaticulae/germania/commit/3fd2747b543a1607b5fc19c4e62bf29321fd74b7))
+
+
 ## v1.33.1 (2026-10-06)
 
 ### Chores
