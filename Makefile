@@ -7,7 +7,11 @@ NAME = germania
 IMAGE := ghcr.io/anaticulae/$(NAME):$(VERSION)
 
 docker-build:
-	docker build -t $(IMAGE) .
+	docker build \
+	--build-arg UID=$(shell id -u) \
+	--build-arg GID=$(shell id -g) \
+	-t $(IMAGE) \
+	.
 
 docker-upload: docker-build
 	docker push $(IMAGE)

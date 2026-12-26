@@ -16,9 +16,19 @@ COPY pyproject.toml LICENSE README .
 RUN pip install .[dev]
 RUN pip install .
 
-COPY . /var/install
+RUN chmod 1777 /tmp
 
-RUN pip install .
+ARG UID=1000
+ARG GID=1000
+
+RUN addgroup -g ${GID} developer && \
+    adduser -D -u ${UID} -G developer -h /home/developer developer
+
+USER developer
+
+COPY --chown=${UID}:${GID} . /var/install
+
+RUN python train.py
 
 WORKDIR /workspace
 
