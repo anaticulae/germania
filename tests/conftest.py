@@ -7,17 +7,33 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import os
+
 import utilo
-import utilotest
 
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
 
-PATH = utilo.join(utilo.baw_root(__file__), 'train.py')
+ROOT = utilo.baw_root(__file__)
+PATH = utilo.join(ROOT, 'train.py')
+RESULT = utilo.join(ROOT, 'germania_data/nltk_data/tokenizers/punkt_tab/science')  # yapf:disble
 
 
 def pytest_sessionstart(session):  # pylint:disable=W0613
     """Run training before test execution."""
-    if utilotest.is_ci():
+    if is_ci():
         # generation on github is executed via docker
         return
+    if utilo.exists(RESULT):
+        return
     utilo.run(f'python {PATH}')
+
+
+def is_ci() -> bool:
+    """\
+    >>> is_ci() in (True, False)
+    True
+    """
+    # jenkins or github
+    result = utilo.str2bool(os.environ.get('JENKINS_HOME', 'False'))
+    result |= utilo.str2bool(os.environ.get('CI', 'False'))
+    return result

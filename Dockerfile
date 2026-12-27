@@ -9,7 +9,7 @@
 
 FROM ghcr.io/anaticulae/baw:v1.91.3
 
-WORKDIR /var/install
+WORKDIR /workspace
 
 COPY pyproject.toml LICENSE README .
 
@@ -26,10 +26,8 @@ RUN addgroup -g ${GID} developer && \
 
 USER developer
 
-COPY --chown=${UID}:${GID} . /var/install
+COPY --chown=${UID}:${GID} . .
 
 RUN python train.py
-
-WORKDIR /workspace
 
 ENTRYPOINT ["sh", "-c"]
