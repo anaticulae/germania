@@ -1,6 +1,25 @@
 # CHANGELOG
 
 
+## v1.35.0 (2026-12-27)
+
+### Chores
+
+- **docker**: Do not use root user
+  ([`f88de98`](https://github.com/anaticulae/germania/commit/f88de988c60b99b431d6961ecdb091aef7a0f5ca))
+
+- **docker**: Upgrade docker base images
+  ([`1a0a2a1`](https://github.com/anaticulae/germania/commit/1a0a2a164eae7a410cde910a5c877827afa5fd7b))
+
+### Features
+
+- **science**: Train model
+  ([`5a7afbf`](https://github.com/anaticulae/germania/commit/5a7afbf81edeaf3c60820c22cfdc6b33dd676f2e))
+
+- **science**: Use new tokeniser class
+  ([`9649fe5`](https://github.com/anaticulae/germania/commit/9649fe5a953fc7c54366eff4802ceded0b164827))
+
+
 ## v1.34.0 (2026-12-24)
 
 ### Bug Fixes
