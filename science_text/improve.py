@@ -33,8 +33,16 @@ def setup(root):
     tokenizer = nltk.PunktSentenceTokenizer()
     tokenizer._lang_vars = science_text.config.SPunktLanguageVars()
     if science:
+        # science
         tokenizer._params.abbrev_types |= science._params.abbrev_types
+        tokenizer._params.collocations |= science._params.collocations
+        tokenizer._params.sent_starters |= science._params.sent_starters
+        tokenizer._params.ortho_context |= science._params.ortho_context
+    # german
     tokenizer._params.abbrev_types |= germania._params.abbrev_types
+    tokenizer._params.collocations |= germania._params.collocations
+    tokenizer._params.sent_starters |= germania._params.sent_starters
+    tokenizer._params.ortho_context |= germania._params.ortho_context
     science_english_write(tokenizer, root)
 
 
