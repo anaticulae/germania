@@ -9,9 +9,11 @@
 # =============================================================================
 
 import os
-import pickle  # nosec
 
 import nltk
+import nltk.data
+import nltk.pathsec
+import nltk.tokenize.punkt
 import utilo
 
 import science_text.config
@@ -19,28 +21,37 @@ import science_text.config
 
 def setup(root):
     # pylint:disable=W0212
-    # science = nltk.load("tokenizers/punkt/{0}.pickle".format('science'))
-    # germania = nltk.load("tokenizers/punkt/{0}.pickle".format('german'))
-    tokenizer = nltk.load("tokenizers/punkt/{0}.pickle".format('english'))
+    science = nltk.data.find("tokenizers/punkt_tab/science")
+    assert science
+    germania = nltk.data.find("tokenizers/punkt_tab/german")
+    assert germania
+    tokenizer = nltk.data.find("tokenizers/punkt_tab/english")
+    assert tokenizer
+    if science:
+        science = nltk.PunktTokenizer("science")
+    germania = nltk.PunktTokenizer("german")
+    tokenizer = nltk.PunktSentenceTokenizer()
     tokenizer._lang_vars = science_text.config.SPunktLanguageVars()
-    # tokenizer._params.abbrev_types |= science._params.abbrev_types
-    # tokenizer._params.abbrev_types |= germania._params.abbrev_types
-    dumped = pickle.dumps(tokenizer)
-    science_english_write(dumped, root)
+    if science:
+        tokenizer._params.abbrev_types |= science._params.abbrev_types
+    tokenizer._params.abbrev_types |= germania._params.abbrev_types
+    science_english_write(tokenizer, root)
 
 
-def science_english_write(dumped, root):
-    base = os.path.join(root, 'germania_data/nltk_data/tokenizers/punkt/')
-    base = os.path.abspath(base)
-    dests = [
-        os.path.join(base, 'science_english.pickle'),
-        os.path.join(base, 'PY3/science_english.pickle'),
-    ]
-    for dest in dests:
-        parent = utilo.path_parent(dest)
-        os.makedirs(parent, exist_ok=True)
-        utilo.log(dest)
-        utilo.file_replace_binary(dest, dumped)
+def science_english_write(trained, root):
+    base = os.path.join(
+        root,
+        'germania_data/nltk_data/tokenizers/punkt_tab/science_english',
+    )
+    dest = os.path.abspath(base)
+    os.makedirs(dest, exist_ok=True)
+    utilo.log(f'dump tokenizer: {dest}')
+    # DISABLE CHECK TO GENERATE TOKENIZER IN LOCAL PATH
+    nltk.pathsec.ensure_private_dir = lambda path, context: True
+    nltk.tokenize.punkt.save_punkt_params(
+        trained._params,  # pylint:disable=W0212
+        dir=dest,
+    )
 
 
 if __name__ == "__main__":  # pragma: no cover

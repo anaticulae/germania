@@ -9,15 +9,14 @@
 # =============================================================================
 
 import os
-import pickle  # nosec
 import sys
 
 import hugedata
 import konradus
+import nltk.pathsec
 import nltk.tokenize.punkt
 import utilo
 
-import germania_data
 import science_text.config
 
 
@@ -51,14 +50,13 @@ def train(src: str, dest: str, verbose: bool = False):
     utilo.debug(f'add predefined abbreviation:{abbr-trained.abbrev_types}')
     trained.abbrev_types = trained.abbrev_types | abbr
 
-    tokenizer = nltk.tokenize.punkt.PunktSentenceTokenizer(
-        train_text=trainer.get_params(),
-        lang_vars=lang_vars,
-    )
-
     utilo.log(f'dump tokenizer: {dest}')
-    dumped = pickle.dumps(tokenizer)
-    utilo.file_replace_binary(dest, dumped)
+    # DISABLE CHECK TO GENERATE TOKENIZER IN LOCAL PATH
+    nltk.pathsec.ensure_private_dir = lambda path, context: True
+    nltk.tokenize.punkt.save_punkt_params(
+        trained,
+        dir=dest,
+    )
 
 
 SOURCES = hugedata.RESOURCES
@@ -67,20 +65,14 @@ SOURCES = hugedata.RESOURCES
 def setup(root, source=SOURCES):  # pylint:disable=W0102
     verbose = 'verbose' in sys.argv or '--verbose' in sys.argv
 
-    tmp = utilo.tmpfile(germania_data.ROOT)
-    train(source, tmp, verbose=verbose)
-
-    dumped = utilo.file_read_binary(tmp)
     root = os.path.join(root, 'germania_data')
-    dests = [
-        os.path.join(root, 'nltk_data/tokenizers/punkt/science.pickle'),
-        os.path.join(root, 'nltk_data/tokenizers/punkt/PY3/science.pickle'),
-    ]
-    for dest in dests:
-        parent = utilo.path_parent(dest)
-        os.makedirs(parent, exist_ok=True)
-        utilo.log(dest)
-        utilo.file_replace_binary(dest, dumped)
+    dest = utilo.join(
+        root,
+        'nltk_data/tokenizers/punkt_tab/science',
+    )
+    os.makedirs(dest, exist_ok=True)
+    train(source, dest, verbose=verbose)
+
     utilo.log('done')
 
 
