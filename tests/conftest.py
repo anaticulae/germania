@@ -8,9 +8,16 @@
 # =============================================================================
 
 import utilo
+import utilotest
 
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
 
 PATH = utilo.join(utilo.baw_root(__file__), 'train.py')
 
-utilo.run(f'python {PATH}')
+
+def pytest_sessionstart(session):  # pylint:disable=W0613
+    """Run training before test execution."""
+    if utilotest.is_ci():
+        # generation on github is executed via docker
+        return
+    utilo.run(f'python {PATH}')

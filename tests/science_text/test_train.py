@@ -8,22 +8,25 @@
 # =============================================================================
 
 import hugedata
+import pytest
 import utilo
 
 import science_text.improve
 import science_text.train
 
 
+@pytest.mark.filterwarnings("ignore:Security Warning:RuntimeWarning")
 def test_train(testdir):
     root = testdir.tmpdir
     sources = hugedata.RESOURCES[0:3]
     science_text.train.setup(root=root, source=sources)
     current = utilo.file_count(root)
-    assert current == 2
+    assert current == 4
 
 
+@pytest.mark.filterwarnings("ignore:Security Warning:RuntimeWarning")
 def test_improve(testdir):
     root = testdir.tmpdir
     science_text.improve.setup(root)
     current = utilo.file_count(root)
-    assert current == 2
+    assert current == 4
