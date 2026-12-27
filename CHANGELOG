@@ -1,6 +1,25 @@
 # CHANGELOG
 
 
+## v1.35.1 (2026-12-27)
+
+### Bug Fixes
+
+- **improve**: Add missing elements
+  ([`32c7b5e`](https://github.com/anaticulae/germania/commit/32c7b5ed13066bc57604de43ef96b1c0db7beae2))
+
+- **test**: Do not generate twice on github
+  ([`cf06e75`](https://github.com/anaticulae/germania/commit/cf06e7533d802c9f3115d2f671ae9feaeadfe124))
+
+### Chores
+
+- **docker**: Ensure that science is generated correctly
+  ([`68ca6e7`](https://github.com/anaticulae/germania/commit/68ca6e75771a18124f2e39bf30038b6bd5501eda))
+
+- **test**: Do not train test data twice
+  ([`eb027fb`](https://github.com/anaticulae/germania/commit/eb027fb5bc28ace6c3da12ff94c4d4cc09b011ec))
+
+
 ## v1.35.0 (2026-12-27)
 
 ### Chores
