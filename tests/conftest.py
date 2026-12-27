@@ -13,13 +13,17 @@ import utilo
 
 pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
 
-PATH = utilo.join(utilo.baw_root(__file__), 'train.py')
+ROOT = utilo.baw_root(__file__)
+PATH = utilo.join(ROOT, 'train.py')
+RESULT = utilo.join(ROOT, 'germania_data/nltk_data/tokenizers/punkt_tab/science')  # yapf:disble
 
 
 def pytest_sessionstart(session):  # pylint:disable=W0613
     """Run training before test execution."""
     if is_ci():
         # generation on github is executed via docker
+        return
+    if utilo.exists(RESULT):
         return
     utilo.run(f'python {PATH}')
 
