@@ -93,5 +93,5 @@ include = [
     "science_text",
 ]
 exclude = [
-    "tests*",
+    "tests/*",
 ]
