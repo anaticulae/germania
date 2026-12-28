@@ -9,4 +9,11 @@
 
 include germania_data/*.dict
 include germania_data/nltk_data/README
+
+include germania_data/nltk_data/tokenizers/punkt_tab/science/*.txt
+include germania_data/nltk_data/tokenizers/punkt_tab/science/*.tab
+
+include germania_data/nltk_data/tokenizers/punkt_tab/science_english/*.txt
+include germania_data/nltk_data/tokenizers/punkt_tab/science_english/*.tab
+
 graft germania_data/nltk_data

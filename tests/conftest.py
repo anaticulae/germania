@@ -15,7 +15,7 @@ pytest_plugins = ['pytester', 'xdist']  # pylint: disable=invalid-name
 
 ROOT = utilo.baw_root(__file__)
 PATH = utilo.join(ROOT, 'train.py')
-RESULT = utilo.join(ROOT, 'germania_data/nltk_data/tokenizers/punkt_tab/science')  # yapf:disble
+RESULT = utilo.join(ROOT, 'germania_data/nltk_data/tokenizers/punkt_tab/science')  # yapf:disable
 
 
 def pytest_sessionstart(session):  # pylint:disable=W0613

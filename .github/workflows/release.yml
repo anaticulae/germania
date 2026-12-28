@@ -3,33 +3,31 @@ name: Release
 on:
   push:
     branches: [main]
-env:
-  GH_TOKEN: ${{ secrets.REPO }}
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   release:
+    name: Create Release
     runs-on: ubuntu-24.04
-    concurrency:
-      group: ${{ github.workflow }}-release-${{ github.ref_name }}
-      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.REPO }}
-      - name: Set up GitHub Token
+      - name: Configure Git
         run: |
-          git config --global user.name "Helmut Konrad Schewe"
-          git config --global user.email "helmutus@outlook.com"
-          git remote set-url origin https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/anaticulae/germania.git
-      - name: Release and Push
-        run: |
-          make docker-release
-      - name: Push commit and tag
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Release
+        run: make docker-release
+        env:
+          GH_TOKEN: ${{ secrets.REPO }}
+      - name: Push release commits and tags
         run: |-
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git push origin main
-          git push origin --tags
+          git push origin HEAD:main
+          git push origin --follow-tags
