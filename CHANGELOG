@@ -1,6 +1,28 @@
 # CHANGELOG
 
 
+## v1.35.2 (2026-12-28)
+
+### Chores
+
+- **github**: Improve recipe
+  ([`f68c23c`](https://github.com/anaticulae/germania/commit/f68c23c9f73f7113195827961b95b4cda715638b))
+
+- **github**: Remove comment
+  ([`933770f`](https://github.com/anaticulae/germania/commit/933770f62be668a626b86dff7d55d331cdbbb459))
+
+- **github**: Upgrade recipe
+  ([`c68ec72`](https://github.com/anaticulae/germania/commit/c68ec72b20d04bc590f87a5271bb2899e083cebd))
+
+- **pyproject**: Adjust delivering data
+  ([`415d529`](https://github.com/anaticulae/germania/commit/415d529a2ceaca54ae2f2eaa54ae90f3dcdf51e8))
+
+### Code Style
+
+- **fix**: Adjust yapf command
+  ([`f688773`](https://github.com/anaticulae/germania/commit/f6887732b4365ee262a9d10819ee54361fa1c6fe))
+
+
 ## v1.35.1 (2026-12-27)
 
 ### Bug Fixes
