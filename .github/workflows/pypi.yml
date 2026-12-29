@@ -44,6 +44,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install build
 
+      - name: Train Artifacts
+        run: python train.py
+
       - name: Build package
         run: python -m build
 
