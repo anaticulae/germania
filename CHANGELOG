@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.35.4 (2026-12-29)
+
+### Chores
+
+- **pypi**: Train artifacts
+  ([`c963c23`](https://github.com/anaticulae/germania/commit/c963c2379197cf9771386a3fa575177c720a5001))
+
+
 ## v1.35.3 (2026-12-29)
 
 ### Chores
