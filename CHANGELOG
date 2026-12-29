@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.35.3 (2026-12-29)
+
+### Chores
+
+- **pypi**: Do not release twice
+  ([`7c37a27`](https://github.com/anaticulae/germania/commit/7c37a271f340784589a5fbaf40e5ff6429c67420))
+
+
 ## v1.35.2 (2026-12-28)
 
 ### Chores
