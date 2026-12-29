@@ -1,6 +1,24 @@
 # CHANGELOG
 
 
+## v1.35.6 (2026-12-29)
+
+### Code Style
+
+- **github**: Format code
+  ([`a381238`](https://github.com/anaticulae/germania/commit/a38123803f1bc65ad3d8910e5efe726208b3c64c))
+
+### Refactoring
+
+- **nltk**: Reduce code
+  ([`1b32c41`](https://github.com/anaticulae/germania/commit/1b32c41305e00eef776a5d4ec3e714f8bacef0c4))
+
+### Testing
+
+- **language**: Adjust test
+  ([`3672646`](https://github.com/anaticulae/germania/commit/367264609c3398cdb1034ef0a0f30932090c4ffb))
+
+
 ## v1.35.5 (2026-12-29)
 
 ### Chores
