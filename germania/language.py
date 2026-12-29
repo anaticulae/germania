@@ -53,11 +53,10 @@ def isfre(tokens: str) -> bool:
 
 def iseng(tokens: str) -> bool:
     """\
+    >>> iseng('i like this fish more')
+    True
     >>> iseng('Ich bin Helmut')
     False
-
-    # >>> iseng('i like fish')
-    # True
     """
     return determine(tokens).language == konradus.Language.ENGLISH
 
