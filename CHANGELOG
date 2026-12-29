@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v1.35.5 (2026-12-29)
+
+### Chores
+
+- **pypi**: Install missing requirements
+  ([`48d14e2`](https://github.com/anaticulae/germania/commit/48d14e2dd830954f4bc249dadcd1c0955b94daf8))
+
+
 ## v1.35.4 (2026-12-29)
 
 ### Chores
