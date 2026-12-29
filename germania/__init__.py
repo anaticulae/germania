@@ -17,8 +17,11 @@ sentences into words.
 import importlib.metadata
 import os
 
+import utilo
+
 import germania.__env__
 import germania.sentence
+from germania.__env__ import setup_nltk
 from germania.abbrev import find_abbrev
 from germania.error.finding import TextError
 from germania.error.finding import TextErrors
@@ -94,6 +97,7 @@ split_sentences = sentence_tokenize  # pylint:disable=C0103
 __version__ = importlib.metadata.version('germania')
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+NLTK_DATA = utilo.join(ROOT, 'germania_data/nltk_data')
 
 # REMOVE LATER
 pages = page_single
