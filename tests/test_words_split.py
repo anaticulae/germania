@@ -8,7 +8,6 @@
 # =============================================================================
 
 import konradus
-import pytest
 
 import germania
 import tests
@@ -113,7 +112,6 @@ Freitag, Samstag im Zeitraum von Mai bis Juli 2017.
 """
 
 
-@pytest.mark.xfail(reason='make it run')
 def test_parse_3dot_2dot():
     sentences = germania.sentence_tokenize(POINT_3_DOT_2_DOT)
     tests.assert_length(sentences, 2)

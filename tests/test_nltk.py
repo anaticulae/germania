@@ -9,6 +9,7 @@
 
 import nltk
 
+from tests import assert_length
 from tests.test_language import MIXED
 
 
@@ -19,4 +20,4 @@ def test_tokenize_words():
 
 def test_tokenize_sentence():
     sentences = list(nltk.sent_tokenize(MIXED, language='german'))
-    assert len(sentences) == 4
+    assert_length(sentences, 5)

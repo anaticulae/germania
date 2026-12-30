@@ -7,8 +7,10 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+import functools
 import re
 
+import nltk.tokenize
 import nltk.tokenize.punkt
 
 
@@ -37,3 +39,13 @@ class SPunktLanguageVars(nltk.tokenize.punkt.PunktLanguageVars):
     )
     sent_end_chars = '.?!:'
     internal_punctuation = ',;'
+
+
+@functools.lru_cache
+def _get_punkt_tokenizer(language="english"):
+    tokenizer = nltk.tokenize.punkt.PunktTokenizer(language)
+    tokenizer._lang_vars = SPunktLanguageVars()  # pylint:disable=W0212
+    return tokenizer
+
+
+nltk.tokenize._get_punkt_tokenizer = _get_punkt_tokenizer  # pylint:disable=W0212
