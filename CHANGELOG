@@ -1,6 +1,22 @@
 # CHANGELOG
 
 
+## v1.36.0 (2026-12-30)
+
+### Chores
+
+- **github**: Do not run tests twice
+  ([`bd453d7`](https://github.com/anaticulae/germania/commit/bd453d71f70d7f538b40c62c66faeaf7d45476a5))
+
+### Features
+
+- **science**: Enable sentence ending
+  ([`3751a4c`](https://github.com/anaticulae/germania/commit/3751a4cc15b7b3b9db5df410955a4a147ee33a16))
+
+- **sentence**: Use trained parser
+  ([`2be17f9`](https://github.com/anaticulae/germania/commit/2be17f9f5001e317c6f87e53b367acb0c0b8c3b3))
+
+
 ## v1.35.6 (2026-12-29)
 
 ### Code Style
