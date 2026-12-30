@@ -37,7 +37,6 @@ eine Folge der guten innerstädtischen Lage verstanden werden.
 """
 
 
-@pytest.mark.xfail(reason='make it run')
 def test_words_split():
     splitted = germania.word_tokenize(SENTENCE)
     expected = [
@@ -54,7 +53,6 @@ def test_words_split():
     assert current == expected
 
 
-@pytest.mark.xfail(reason='make it run')
 def test_words_simple_split():
     splitted = germania.sentence_tokenize(SIMPLE)
     first, second, third, fourth, fifth, sixth = splitted  # pylint:disable=W0632
@@ -81,7 +79,6 @@ insgesamt gesehen wird Neunkirchen somit von Männern wie Frauen in \
 """
 
 
-@pytest.mark.xfail(reason='make it run')
 def test_parse_single_number():
     splitted = germania.word_tokenize(SINGLE_NUMBER)
     assert '5' in splitted
@@ -131,7 +128,6 @@ Abgas- und Geräuschemissionen und dem Schwingungskomfort [RNB12, S. 62ff].
 """
 
 
-@pytest.mark.xfail(reason='make it run')
 def test_parse_numbers_in_text():
     numbers = germania.word_tokenize(SPLIT_NUMBERS)
     assert 'RNB' in numbers

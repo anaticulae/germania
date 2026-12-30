@@ -101,6 +101,3 @@ NLTK_DATA = utilo.join(ROOT, 'germania_data/nltk_data')
 
 # REMOVE LATER
 pages = page_single
-
-# TODO: REMovE LATER
-germania.sentence.language_select = lambda x: 'german'
