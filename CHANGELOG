@@ -1,6 +1,22 @@
 # CHANGELOG
 
 
+## v1.36.1 (2026-12-30)
+
+### Chores
+
+- **deps**: Bump docker/login-action from 3 to 4
+  ([`d151760`](https://github.com/anaticulae/germania/commit/d151760c91f5d240e15996d31274bc763ddddd61))
+
+- **deps**: Bump docker/setup-buildx-action from 3 to 4
+  ([`b56b381`](https://github.com/anaticulae/germania/commit/b56b3811b6ef343e0ff028e2f8ab7f2689ccf65f))
+
+### Deps
+
+- **dependabot**: Bump the all-dependencies group across 1 directory with 2 updates
+  ([`8a97cd9`](https://github.com/anaticulae/germania/commit/8a97cd95f46fbfc4c5a312211a2010698e1d37f8))
+
+
 ## v1.36.0 (2026-12-30)
 
 ### Chores
