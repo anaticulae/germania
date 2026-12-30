@@ -15,4 +15,4 @@ def assert_length(sentences, count):
         return
     for sentence in sentences:
         utilo.log(sentence, end='\n\n')
-    assert len(sentences) == count
+    assert len(sentences) == count, f'{len(sentences)} == {count}'
